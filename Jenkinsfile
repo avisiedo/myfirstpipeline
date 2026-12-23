@@ -22,5 +22,13 @@ pipeline {
                 '''
             }
         }
+        stage('Run unit tests') {
+            steps {
+                sh '''
+                . .venv/bin/activate
+                pytest -v
+                '''
+            }
+        }
     }
 }
