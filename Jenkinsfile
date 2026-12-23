@@ -14,5 +14,13 @@ pipeline {
                 '''
             }
         }
+        stage('Run linter') {
+            steps {
+                sh '''
+                . .venv/bin/activate
+                flake8 --exclude=.venv* --statistics
+                '''
+            }
+        }
     }
 }
